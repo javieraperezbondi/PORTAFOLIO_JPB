@@ -1,0 +1,306 @@
+/* ===================================
+   FRONTEND PORTAFOLIO
+=================================== */
+
+:root {
+  --primary-color: #62919f;
+  --secondary-color: #f0dd8f;
+  --success-color: #3b6a4f;
+  --danger-color: #652821;
+  --light-bg: #ecf0f1;
+  --text-dark: #292c2f;
+}
+
+/* ===== RESET ===== */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+/* ===== BODY ===== */
+
+body{
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color:#f0f3f4;
+  color:var(--text-dark);
+  line-height:1.6;
+}
+
+/* ===== CONTENEDORES ===== */
+
+.container,
+.container-fluid{
+  max-width:1200px;
+  margin:auto;
+  padding-left:30px;
+  padding-right:30px;
+}
+
+/* ===== NAVBAR ===== */
+
+.navbar{
+  background-color:var(--primary-color);
+  box-shadow:0 2px 8px rgba(0,0,0,.15);
+  padding:15px 0;
+}
+
+.navbar .container{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.navbar-brand img{
+  height:60px;
+}
+
+.navbar-nav{
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  gap:25px;
+}
+
+.nav-link{
+  color:white !important;
+  font-weight:600;
+  transition:.3s;
+}
+
+.nav-link:hover{
+  color:var(--secondary-color) !important;
+}
+
+/* ===== HERO ===== */
+
+.hero{
+  background:linear-gradient(
+      135deg,
+      var(--primary-color),
+      var(--secondary-color)
+  );
+
+  color:white;
+  text-align:center;
+  max-width:1200px;
+  margin:40px auto;
+  padding:80px 40px;
+  border-radius:20px;
+}
+
+.hero h1{
+  font-size:3rem;
+  margin-top:25px;
+  margin-bottom:20px;
+  font-weight:700;
+}
+
+.hero p{
+  max-width:800px;
+  margin:auto;
+  margin-bottom:30px;
+  font-size:1.2rem;
+}
+
+/* ===== FOTO PERFIL ===== */
+
+.foto-perfil{
+  width:180px;
+  height:180px;
+  border-radius:50%;
+  object-fit:cover;
+  border:4px solid white;
+  box-shadow:0 4px 15px rgba(0,0,0,.2);
+}
+
+/* ===== BOTONES ===== */
+
+.hero-buttons{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.btn-primary{
+  background-color:var(--secondary-color);
+  border:none;
+  color:rgb(116, 152, 181);
+  font-weight:600;
+  padding:12px 30px;
+}
+
+.btn-primary:hover{
+  background-color:#127e94;
+}
+
+.btn-secondary{
+  background-color:var(--primary-color);
+  border:none;
+}
+
+.btn-secondary:hover{
+  background-color:#1a252f;
+}
+
+/* ===== SECCIONES ===== */
+
+.section-padding{
+  padding:60px 0;
+}
+
+section{
+  max-width:1000px;
+  margin:70px auto;
+}
+
+section h2{
+  color:var(--primary-color);
+  text-align:center;
+  font-size:2.5rem;
+  margin-bottom:35px;
+  font-weight:700;
+}
+
+section h3{
+  color:var(--primary-color);
+  text-align:center;
+  margin-bottom:20px;
+}
+
+section p{
+  text-align:center;
+}
+
+/* ===== CARDS ===== */
+
+.card{
+  border:none;
+  border-radius:15px;
+  box-shadow:0 4px 10px rgba(0,0,0,.1);
+  transition:.3s;
+  text-align:center;
+  height:100%;
+  background-color: rgb(235, 238, 234);
+}
+
+.card:hover{
+  transform:translateY(-8px);
+}
+
+.card-body{
+  padding:30px;
+}
+
+.card-title{
+  color:var(--primary-color);
+  font-weight:700;
+  margin-bottom:20px;
+}
+
+.card-text{
+  color:#666;
+}
+
+/* ===== FORMULARIOS ===== */
+
+.form-control{
+  border-radius:8px;
+  padding:12px;
+}
+
+.form-control:focus{
+  border-color:var(--secondary-color);
+}
+
+/* ===== ALERTAS ===== */
+
+.alert{
+  border-radius:8px;
+}
+
+/* ===== FOOTER ===== */
+
+footer{
+  background-color:var(--primary-color);
+  color:white;
+  text-align:center;
+  padding:30px;
+  margin-top:80px;
+}
+
+footer p{
+  margin-bottom:10px;
+}
+
+footer a{
+  color:var(--secondary-color);
+  text-decoration:none;
+  font-weight:600;
+}
+
+footer a:hover{
+  color:white;
+}
+
+/* ===== UTILIDADES ===== */
+
+.text-center{
+  text-align:center;
+}
+
+.hidden{
+  display:none;
+}
+
+.loading{
+  text-align:center;
+  color:var(--secondary-color);
+  padding:2rem;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width:768px){
+
+  .hero{
+    padding:60px 25px;
+  }
+
+  .hero h1{
+    font-size:2rem;
+  }
+
+  .hero p{
+    font-size:1rem;
+  }
+
+  section h2{
+    font-size:2rem;
+  }
+
+  .hero-buttons{
+    flex-direction:column;
+  }
+
+  .hero-buttons .btn{
+    width:100%;
+  }
+
+  .navbar-nav{
+    gap:10px;
+  }
+
+}
+
+/* Todos los enlaces */
+a{
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+a:hover{
+    color: var(--secondary-color);
+}

@@ -1,0 +1,92 @@
+@baseUrl = http://localhost:3000
+
+
+###
+GET {{ baseUrl }}/health
+
+
+### Middleware no encontrado
+GET {{ baseUrl }}/healthd
+
+### Obtener proyectos
+GET {{baseUrl}}/proyectos
+
+### Obtener proyecto por ID
+GET {{baseUrl}}/proyectos/1
+
+### Obtener tecnologias
+GET {{baseUrl}}/tecnologias
+
+### Obtener tecnologia por ID
+GET {{baseUrl}}/tecnologias/1
+
+### Obtener experiencias
+GET {{baseUrl}}/experiencias
+
+### Obtener experiencia por ID
+GET {{baseUrl}}/experiencias/1
+
+### Obtener mensajes
+GET {{baseUrl}}/mensajes
+
+### Obtener mensaje por ID
+GET {{baseUrl}}/mensajes/1
+
+###
+# GET {{baseUrl}}/usuarios
+
+
+### Crear mensaje de contacto
+POST {{baseUrl}}/mensajes
+Content-Type: application/json
+
+{
+  "nombre": "Pepito",
+  "email": "alan@computacion.dev",
+  "asunto": "Consulta desde el portafolio",
+  "mensaje": "Hola Pixelardo, me interesa conocer mas sobre sus proyectos."
+}
+
+### Crear mensaje con datos incompletos
+POST {{baseUrl}}/mensajes
+Content-Type: application/json
+
+{
+  "nombre": "Alan Turing",
+  "email": "alan@computacion.dev"
+}
+
+### Login admin
+POST {{baseUrl}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "pixelardo@portafolio.dev",
+  "password": "$2b$10$password_de_prueba_encriptada"
+}
+
+### Profile sin token
+GET {{baseUrl}}/api/v1/auth/profile
+
+### Profile con token inválido
+GET {{baseUrl}}/api/v1/auth/profile
+Authorization: Bearer token_invalido
+
+### Profile con token válido PEGAR TOKEN VALIDO PARA PRUEBAS AQUI
+GET {{baseUrl}}/api/v1/auth/profile
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJwaXhlbGFyZG9AcG9ydGFmb2xpby5kZXYiLCJpYXQiOjE3ODE2MDQxNDEsImV4cCI6MTc4MTYwNzc0MX0.GzJSk9RnfTPBT6sr0dw5f13Jju73kamRphsF_L1ubU8
+
+### Login admin con password incorrecta
+POST {{baseUrl}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "pixelardo@portafolio.dev",
+  "password": "incorrecta"
+}
+
+
+
+
+
+
